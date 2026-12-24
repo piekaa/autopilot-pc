@@ -8,9 +8,7 @@
 int main() {
 
 
-    DependencyResolver* dependencyResolver = new MSFSDependencyResolver(
-    (new GameClient())->getConnection(),
-    (new GameClient())->getConnection());
+    DependencyResolver* dependencyResolver = new MSFSDependencyResolver();
 
     // DependencyResolver* dependencyResolver = new FakeDependencyResolver();
 

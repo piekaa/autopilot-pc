@@ -1,5 +1,5 @@
-ToolSet: 11.0 w64 (local)@C:\Users\Piotr\AppData\Local\Programs\CLion\bin\mingw
-Ninja: 1.12.1@C:\Users\Piotr\AppData\Local\Programs\CLion\bin\ninja\win\x64\ninja.exe
+ToolSet: 14.0 w64 (local)@C:\Users\Piotr\AppData\Local\Programs\CLion\bin\mingw
+Ninja: 1.13.2@C:\Users\Piotr\AppData\Local\Programs\CLion\bin\ninja\win\x64\ninja.exe
 Options: 
 
 Options:-DCMAKE_MAKE_PROGRAM=C:/Users/Piotr/AppData/Local/Programs/CLion/bin/ninja/win/x64/ninja.exe

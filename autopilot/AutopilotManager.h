@@ -31,11 +31,15 @@ class AutopilotManager {
             delete autopilotWriter;
             delete autopilotReader;
 
+            dependencyResolver->reconnect();
+
             auto inputEvents = inputEventsProvider->getInputEvents();
 
-            for (auto input_event : inputEvents) {
-                std::cout << "InputEvent: " << input_event.first << std::endl;
-            }
+            // for (auto input_event : inputEvents) {
+            //     std::cout << "InputEvent: " << input_event.first << std::endl;
+            // }
+
+
 
             autopilotReader = dependencyResolver->resolveAutopilotReader(aircraftName);
             autopilotWriter = dependencyResolver->resolveAutopilotWriter(aircraftName, inputEvents, autopilotReader);

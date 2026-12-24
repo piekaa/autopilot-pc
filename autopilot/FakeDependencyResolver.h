@@ -26,6 +26,10 @@ public:
     InputEventsProvider* resolveInputEventsProvider() override {
         return new FakeInputEventsProvider();
     }
+
+    void reconnect() override {
+
+    }
 };
 
 #endif //MSFS_CONTROLLER_FAKEDEPENDENCYRESOLVER_H

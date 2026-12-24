@@ -1,3 +1,339 @@
-Start testing: Apr 24 14:48 Central European Daylight Time
+Start testing: Dec 24 20:41 Central European Standard Time
 ----------------------------------------------------------
-End testing: Apr 24 14:48 Central European Daylight Time
+1/9 Testing: SerialCommandDiffTest.NoDifference
+1/9 Test: SerialCommandDiffTest.NoDifference
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.NoDifference" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.NoDifference" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.NoDifference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.NoDifference
+[       OK ] SerialCommandDiffTest.NoDifference (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SerialCommandDiffTest.NoDifference" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.NoDifference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: SerialCommandDiffTest.SingleLineDifference
+2/9 Test: SerialCommandDiffTest.SingleLineDifference
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.SingleLineDifference" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.SingleLineDifference" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.SingleLineDifference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.SingleLineDifference
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:15: Failure
+Expected equality of these values:
+  result
+    Which is: "A 3000\n"
+  "A 3000"
+
+[  FAILED  ] SerialCommandDiffTest.SingleLineDifference (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.SingleLineDifference
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.SingleLineDifference" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.SingleLineDifference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: SerialCommandDiffTest.MultipleDifferences
+3/9 Test: SerialCommandDiffTest.MultipleDifferences
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.MultipleDifferences" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.MultipleDifferences" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.MultipleDifferences
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.MultipleDifferences
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:22: Failure
+Expected equality of these values:
+  result
+    Which is: "H 150\n\nA 3000\n"
+  "H 150\nA 3000"
+With diff:
+@@ -1,3 +1,2 @@
+ H 150
+-
+-A 3000\n
++A 3000
+
+
+[  FAILED  ] SerialCommandDiffTest.MultipleDifferences (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.MultipleDifferences
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.MultipleDifferences" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.MultipleDifferences" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: SerialCommandDiffTest.AllDifferent
+4/9 Test: SerialCommandDiffTest.AllDifferent
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.AllDifferent" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.AllDifferent" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.AllDifferent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.AllDifferent
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:29: Failure
+Expected equality of these values:
+  result
+    Which is: "H 150\n\nA 3000\n\nS 300"
+  "H 150\nA 3000\nS 300"
+With diff:
+@@ -1,5 @@
+ H 150
+-
+ A 3000
+-
+ S 300
+
+
+[  FAILED  ] SerialCommandDiffTest.AllDifferent (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.AllDifferent
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.AllDifferent" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.AllDifferent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/9 Testing: SerialCommandDiffTest.EmptyFirst
+5/9 Test: SerialCommandDiffTest.EmptyFirst
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.EmptyFirst" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.EmptyFirst" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.EmptyFirst
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.EmptyFirst
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:36: Failure
+Expected equality of these values:
+  result
+    Which is: "H 100\n\nA 2000"
+  "H 100\nA 2000"
+With diff:
+@@ -1,3 @@
+ H 100
+-
+ A 2000
+
+
+[  FAILED  ] SerialCommandDiffTest.EmptyFirst (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.EmptyFirst
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.EmptyFirst" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.EmptyFirst" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: SerialCommandDiffTest.EmptySecond
+6/9 Test: SerialCommandDiffTest.EmptySecond
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.EmptySecond" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.EmptySecond" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.EmptySecond
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.EmptySecond
+[       OK ] SerialCommandDiffTest.EmptySecond (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SerialCommandDiffTest.EmptySecond" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.EmptySecond" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: SerialCommandDiffTest.BothEmpty
+7/9 Test: SerialCommandDiffTest.BothEmpty
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.BothEmpty" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.BothEmpty" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.BothEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.BothEmpty
+[       OK ] SerialCommandDiffTest.BothEmpty (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SerialCommandDiffTest.BothEmpty" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.BothEmpty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: SerialCommandDiffTest.DifferentLengths
+8/9 Test: SerialCommandDiffTest.DifferentLengths
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.DifferentLengths" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.DifferentLengths" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.DifferentLengths
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.DifferentLengths
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:57: Failure
+Expected equality of these values:
+  result
+    Which is: "S 250\n\nVS -1000"
+  "S 250\nVS -1000"
+With diff:
+@@ -1,3 @@
+ S 250
+-
+ VS -1000
+
+
+[  FAILED  ] SerialCommandDiffTest.DifferentLengths (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.DifferentLengths
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.DifferentLengths" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.DifferentLengths" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: SerialCommandDiffTest.WithAutopilotCommands
+9/9 Test: SerialCommandDiffTest.WithAutopilotCommands
+Command: "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/SerialCommandDiffTest.exe" "--gtest_filter=SerialCommandDiffTest.WithAutopilotCommands" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug
+"SerialCommandDiffTest.WithAutopilotCommands" start time: Dec 24 20:41 Central European Standard Time
+Output:
+----------------------------------------------------------
+Running main() from C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerialCommandDiffTest.WithAutopilotCommands
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerialCommandDiffTest
+[ RUN      ] SerialCommandDiffTest.WithAutopilotCommands
+C:/Users/Piotr/CLionProjects/MSFS-controller/tests/SerialCommandDiffTest.cpp:64: Failure
+Expected equality of these values:
+  result
+    Which is: "AP_HEADING OFF\n\nH 150"
+  "AP_HEADING OFF\nH 150"
+With diff:
+@@ -1,3 @@
+ AP_HEADING OFF
+-
+ H 150
+
+
+[  FAILED  ] SerialCommandDiffTest.WithAutopilotCommands (0 ms)
+[----------] 1 test from SerialCommandDiffTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SerialCommandDiffTest.WithAutopilotCommands
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"SerialCommandDiffTest.WithAutopilotCommands" end time: Dec 24 20:41 Central European Standard Time
+"SerialCommandDiffTest.WithAutopilotCommands" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 24 20:41 Central European Standard Time

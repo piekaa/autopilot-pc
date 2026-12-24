@@ -16,6 +16,7 @@ public:
     virtual AutopilotReader* resolveAutopilotReader(const std::string& aircraftName) = 0;
     virtual AircractNameProvider* resolveAircraftNameProvider() = 0;
     virtual InputEventsProvider* resolveInputEventsProvider() = 0;
+    virtual void reconnect() = 0;
 };
 
 #endif //MSFS_CONTROLLER_DEPENDENCYRESOLVER_H

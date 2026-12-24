@@ -10,12 +10,12 @@ public:
         values.heading = 100.0;
         values.speed = 123.0;
         values.altitude = 10000.0;
-        values.verticalSpeed = 0.0;
+        values.verticalSpeed = 300.0;
         values.autopilotMaster = 1.0;
         values.headingState = 1.0;
         values.speedState = 1.0;
         values.altitudeState = 1.0;
-        values.verticalSpeedState = 0.0;
+        values.verticalSpeedState = 1.0;
         values.lNavState = 0.0;
         values.vNavState = 0.0;
         values.minSpeed = 100;

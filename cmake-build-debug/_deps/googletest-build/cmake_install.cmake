@@ -43,9 +43,3 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
 
 endif()
 
-string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
-       "${CMAKE_INSTALL_MANIFEST_FILES}")
-if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/Piotr/CLionProjects/MSFS-controller/cmake-build-debug/_deps/googletest-build/install_local_manifest.txt"
-     "${CMAKE_INSTALL_MANIFEST_CONTENT}")
-endif()

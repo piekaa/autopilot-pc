@@ -1,5 +1,7 @@
 #ifndef MSFS_CONTROLLER_SDKWRITECONNECTION_H
 #define MSFS_CONTROLLER_SDKWRITECONNECTION_H
+#include <windows.h>
+#include <SimConnect.h>
 #include "../rw/AutopilotWriteField.h"
 #include <iostream>
 

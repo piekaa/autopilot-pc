@@ -20,41 +20,52 @@ set(SIMCONNECT_INCLUDE_DIR "${SIMCONNECT_SDK_PATH}/include")
 set(SIMCONNECT_LIB_DIR "${SIMCONNECT_SDK_PATH}/lib")
 
 # Include directories
-include_directories(${SIMCONNECT_INCLUDE_DIR})
+include_directories("${SIMCONNECT_INCLUDE_DIR}")
 
 # Add all source files
 add_executable(MSFS_controller
-        SimConnectClient.cpp
+    SimConnectClient.cpp
     SimConnectClient.h
     HeadingReader.cpp
     HeadingReader.h
-        AutopilotController.cpp
+    AutopilotController.cpp
     AutopilotController.h
-        serial/CommandProcessor.h
-        NewMain.cpp GameClient.h
-        autopilot/rw/AutopilotReader.h
-        autopilot/sdk/SdkReadConnection.h
-        autopilot/rw/AutopilotValues.h
-        autopilot/rw/AutopilotWriter.h
-        autopilot/rw/AutopilotWriteField.h
-        autopilot/sdk/SdkWriteConnection.h
-        autopilot/AutopilotManager.h
-        autopilot/rw/MSFSAircraftNameProvider.h
-        aircrafts/AutopilotWriter737.h
-        serial/SerialUpdatesSender.h
-        serial/SerialCommandDiff.h
-        autopilot/MSFSDependencyResolver.h
-        autopilot/DependencyResolver.h
-        autopilot/rw/InputEventsProvider.h
-        autopilot/FakeDependencyResolver.h
-        autopilot/rw/FakeInputEventsProvider.h
-        autopilot/rw/AircractNameProvider.h
-        autopilot/rw/FakeAircraftNameProvider.h
-        autopilot/rw/FakeAutopilotWriter.h
-        aircrafts/VisionJetWriter.h
-        autopilot/sdk/DoubleValue.h
-        aircrafts/Airbus320Writer.h
+    GameClient.h
+    NewMain.cpp
+    serial/Serial.h
+    serial/SerialUpdatesSender.h
+    serial/SerialCommandDiff.h
+    serial/CommandProcessor.h
+    tcp/TcpServer.h
+    autopilot/AutopilotManager.h
+    autopilot/DependencyResolver.h
+    autopilot/MSFSDependencyResolver.h
+    autopilot/FakeDependencyResolver.h
+    autopilot/rw/AutopilotReader.h
+    autopilot/rw/AutopilotWriter.h
+    autopilot/rw/AutopilotWriteField.h
+    autopilot/rw/AutopilotValues.h
+    autopilot/rw/AircractNameProvider.h
+    autopilot/rw/InputEventsProvider.h
+    autopilot/rw/MSFSAutopilotReader.h
+    autopilot/rw/MSFSAutopilotWriter.h
+    autopilot/rw/MSFSAircraftNameProvider.h
+    autopilot/rw/MSFSInputEventsProvider.h
+    autopilot/rw/FakeAircraftNameProvider.h
+    autopilot/rw/FakeAutopilotReader.h
+    autopilot/rw/FakeAutopilotWriter.h
+    autopilot/rw/FakeInputEventsProvider.h
+    autopilot/sdk/DoubleValue.h
+    autopilot/sdk/SdkConnectionMutex.h
+    autopilot/sdk/SdkReadConnection.h
+    autopilot/sdk/SdkWriteConnection.h
+    aircrafts/AutopilotWriter737.h
+    aircrafts/VisionJetWriter.h
+    aircrafts/AirbusWriter.h
+    aircrafts/Airbus320Writer.h
 )
+
+target_include_directories(MSFS_controller PRIVATE "${SIMCONNECT_INCLUDE_DIR}")
 
 # Link against SimConnect and Windows libraries
 target_link_libraries(MSFS_controller
@@ -64,12 +75,27 @@ target_link_libraries(MSFS_controller
     Ws2_32
 )
 
-# Copy SimConnect.dll to output directory after build (so it can run)
+if(MINGW)
+    target_link_options(MSFS_controller PRIVATE -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic)
+endif()
+
+# Copy SimConnect.dll and MinGW runtime dlls to output directory after build
 add_custom_command(TARGET MSFS_controller POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${SIMCONNECT_LIB_DIR}/SimConnect.dll"
     $<TARGET_FILE_DIR:MSFS_controller>
 )
+
+if(MINGW)
+    get_filename_component(MINGW_BIN_DIR "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    if(EXISTS "${MINGW_BIN_DIR}/libwinpthread-1.dll")
+        add_custom_command(TARGET MSFS_controller POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${MINGW_BIN_DIR}/libwinpthread-1.dll"
+            $<TARGET_FILE_DIR:MSFS_controller>
+        )
+    endif()
+endif()
 
 # Tests
 add_executable(SerialCommandDiffTest
@@ -79,4 +105,4 @@ add_executable(SerialCommandDiffTest
 target_link_libraries(SerialCommandDiffTest GTest::gtest_main)
 
 include(GoogleTest)
-gtest_discover_tests(SerialCommandDiffTest)
+gtest_discover_tests(SerialCommandDiffTest DISCOVERY_MODE PRE_TEST)

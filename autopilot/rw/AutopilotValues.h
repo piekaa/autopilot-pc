@@ -22,6 +22,7 @@ struct AutopilotValues {
 
   std::string toShortCommunicationString() {
     std::ostringstream oss;
+    oss << "AP " << (autopilotMaster == 0 ? "OFF" : "ON") << "\n";
     oss << "AP_HEADING " << (headingState == 0 ? "OFF" : "ON") << "\n";
     oss << "AP_LNAV " << (lNavState == 0 ? "OFF" : "ON") << "\n";
     oss << "AP_VNAV " << (vNavState == 0 ? "OFF" : "ON") << "\n";
